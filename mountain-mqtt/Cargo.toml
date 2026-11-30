@@ -2,7 +2,7 @@
 # Published fork of `mountain-mqtt`, tracking upstream `main` with a ZERO-LINE
 # source delta
 name = "aimdb-mountain-mqtt"
-version = "0.5.1"
+version = "0.6.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 keywords = ["mqtt", "tokio", "embedded-hal-async"]
@@ -25,7 +25,10 @@ readme = "README.md"
 name = "mountain_mqtt"
 
 [dependencies]
-heapless = "0.8"
+# Ahead of upstream (0.8): `heapless::Vec` is part of the packet API, so this
+# must match the `heapless` that `aimdb-mqtt-connector` names. Manifest-only
+# change; the source still builds unchanged against 0.9.
+heapless = "0.9"
 
 embedded-io = { version = "0.7", optional = true }
 embedded-io-async = { version = "0.7", optional = true }
