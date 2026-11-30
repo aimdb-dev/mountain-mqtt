@@ -4,7 +4,7 @@
 # session loop into `aimdb-mqtt-connector` — but it is kept building so the fork
 # stays a faithful mirror of upstream.
 name = "aimdb-mountain-mqtt-embassy"
-version = "0.5.0"
+version = "0.6.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 keywords = ["mqtt", "embassy"]
@@ -21,7 +21,7 @@ readme = "README.md"
 
 [dependencies]
 
-heapless = "0.8"
+heapless = "0.9"
 
 embassy-net = { version = "0.9.1", features = [
   "tcp",
@@ -46,7 +46,7 @@ embedded-io-async = { version = "0.7" }
 
 # Keyed `mountain-mqtt` so `use mountain_mqtt::…` in this crate is unchanged;
 # `package` selects the renamed fork.
-mountain-mqtt = { package = "aimdb-mountain-mqtt", version = "0.5.0", path = "../mountain-mqtt", default-features = false, features = [
+mountain-mqtt = { package = "aimdb-mountain-mqtt", version = "0.6.0", path = "../mountain-mqtt", default-features = false, features = [
   "embedded-io-async",
   "embedded-hal-async",
 ] }
